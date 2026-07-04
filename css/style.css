@@ -254,7 +254,12 @@ tbody tr:hover { background: var(--green-100); }
 .stack-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
 .stack-item figcaption { font-size: .72rem; color: var(--muted); margin-top: 4px; }
 /* Perbaikan responsif: navbar & tabel */
-.table-wrap { min-width: 0; }   /* biar tabel scroll di dalam boxnya, bukan nyabik halaman */
+.table-wrap { min-width: 0; }   /* tabel scroll di dalam boxnya, ga motong halaman */
+
+/* Scrollbar tabel biar jelas bisa digeser */
+.table-wrap::-webkit-scrollbar { height: 8px; }
+.table-wrap::-webkit-scrollbar-track { background: var(--green-100); border-radius: 10px; }
+.table-wrap::-webkit-scrollbar-thumb { background: var(--green-500); border-radius: 10px; }
 
 @media (max-width: 640px) {
   .navbar .container {
@@ -264,5 +269,6 @@ tbody tr:hover { background: var(--green-100); }
     padding-top: 12px;
     padding-bottom: 12px;
   }
-  .nav-links { flex-wrap: wrap; gap: 12px 16px; }
+  .nav-links { flex: 1 1 100%; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  .nav-links .btn-primary { margin-left: auto; }   /* tombol Buka Planner mepet kanan */
 }
