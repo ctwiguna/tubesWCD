@@ -83,5 +83,45 @@
 
   <script src="js/data.js"></script>
   <script src="js/planner.js"></script>
+  <script>
+(function () {
+  const wrap = document.querySelector('.table-wrap');
+  if (!wrap) return;
+  const table = wrap.querySelector('table');
+
+  const col = document.createElement('div');
+  col.className = 'table-col';
+  wrap.parentNode.insertBefore(col, wrap);
+
+  const hintTop = document.createElement('p');
+  hintTop.className = 'scroll-hint';
+  hintTop.textContent = 'Bisa discroll ke kanan :)';
+
+  const topBar = document.createElement('div');
+  topBar.className = 'table-scroll-top';
+  const topInner = document.createElement('div');
+  topBar.appendChild(topInner);
+
+  const hintBottom = document.createElement('p');
+  hintBottom.className = 'scroll-hint';
+  hintBottom.textContent = 'Bisa discroll ke kanan :)';
+
+  col.appendChild(hintTop);
+  col.appendChild(topBar);
+  col.appendChild(wrap);
+  col.appendChild(hintBottom);
+
+  let lock = false;
+  topBar.addEventListener('scroll', () => { if (lock) return; lock = true; wrap.scrollLeft = topBar.scrollLeft; lock = false; });
+  wrap.addEventListener('scroll', () => { if (lock) return; lock = true; topBar.scrollLeft = wrap.scrollLeft; lock = false; });
+
+  function sync() {
+    topInner.style.width = wrap.scrollWidth + 'px';
+    col.classList.toggle('is-scrollable', wrap.scrollWidth > wrap.clientWidth + 2);
+  }
+  sync();
+  window.addEventListener('resize', sync);
+})();
+</script>
 </body>
 </html>

@@ -272,3 +272,20 @@ tbody tr:hover { background: var(--green-100); }
   .nav-links { flex: 1 1 100%; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
   .nav-links .btn-primary { margin-left: auto; }   /* tombol Buka Planner mepet kanan */
 }
+/* Hint & scrollbar atas tabel (muncul hanya kalau tabel bisa di-scroll) */
+.table-col { min-width: 0; }
+.scroll-hint {
+  display: none;
+  text-align: center;
+  color: var(--green-700);
+  font-size: .85rem;
+  font-weight: 600;
+  margin: 6px 0;
+}
+.table-scroll-top { display: none; overflow-x: auto; margin-bottom: 4px; }
+.table-scroll-top > div { height: 1px; }
+.table-col.is-scrollable .scroll-hint,
+.table-col.is-scrollable .table-scroll-top { display: block; }
+.table-scroll-top::-webkit-scrollbar { height: 8px; }
+.table-scroll-top::-webkit-scrollbar-track { background: var(--green-100); border-radius: 10px; }
+.table-scroll-top::-webkit-scrollbar-thumb { background: var(--green-500); border-radius: 10px; }
