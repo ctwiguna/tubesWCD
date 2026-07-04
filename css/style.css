@@ -1,3 +1,5 @@
+/* Stylesheet utama, dipakai di landing page dan halaman planner. */
+
 :root {
   --green-700: #1f5e3a;
   --green-500: #2e8b57;
@@ -34,6 +36,7 @@ a { color: inherit; text-decoration: none; }
   padding: 0 20px;
 }
 
+/* Navbar */
 .navbar {
   position: sticky;
   top: 0;
@@ -69,47 +72,42 @@ a { color: inherit; text-decoration: none; }
 }
 .btn-primary { background: var(--green-500); color: #fff; }
 .btn-primary:hover { background: var(--green-700); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(46, 139, 87, 0.3); }
-.btn-ghost { background: transparent; border: 1.5px solid var(--green-500); color: var(--green-700); }
-.btn-ghost:hover { background: var(--green-100); }
 
-/* Hero */
+/* --- PERUBAHAN HERO UNTUK BACKGROUND FOTO --- */
 .hero {
-  background: linear-gradient(160deg, var(--green-100), var(--bg));
-  padding: 80px 0;
+  /* Memanggil foto dari folder assets/img, ditambah overlay hijau gelap agar elegan */
+  background: linear-gradient(rgba(31, 94, 58, 0.7), rgba(28, 38, 32, 0.8)), url('../assets/img/hero-landing.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 120px 0; /* Dibuat lebih tinggi agar background fotonya terlihat */
 }
 .hero .container {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 48px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  gap: 20px;
 }
-.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; color: var(--green-700); }
-.hero p.lead { font-size: 1.15rem; color: var(--muted); margin: 18px 0 28px; }
-.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-.hero-art {
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  aspect-ratio: 4 / 3;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  overflow: hidden;
-}
+/* Teks diubah menjadi putih agar kontras dengan background foto yang gelap */
+.hero h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.1; color: #ffffff; }
+.hero p.lead { font-size: 1.15rem; color: #e6f3ec; margin: 0 0 16px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 
 /* Section landing */
 .section { padding: 72px 0; }
 .section-title { font-size: 1.9rem; color: var(--green-700); text-align: center; margin-bottom: 12px; }
 .section-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 44px; }
 
-/* Struktur Cards */
+/* Cards Makanan Favorit */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  overflow: hidden;
+  overflow: hidden; 
   display: flex;
   flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -131,25 +129,6 @@ a { color: inherit; text-decoration: none; }
 .card h3 { color: var(--green-700); margin-bottom: 8px; }
 .card p { color: var(--muted); }
 
-/* Stats */
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
-.stat-num { font-size: 2.4rem; font-weight: 800; color: var(--green-500); }
-.stat-label { color: var(--muted); font-weight: 500;}
-
-/* CTA Band */
-.cta-band {
-  background: var(--green-700);
-  color: #fff;
-  text-align: center;
-  border-radius: var(--radius);
-  padding: 56px 24px;
-  box-shadow: var(--shadow);
-}
-.cta-band h2 { font-size: 1.8rem; margin-bottom: 14px; color: #fff;}
-.cta-band p { color: #cfe3d6; }
-.cta-band .btn-primary { background: var(--accent); color: #3a2400; }
-.cta-band .btn-primary:hover { background: #fcd34d; transform: scale(1.05); box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); }
-
 /* Planner */
 .planner-head { padding: 40px 0 20px; }
 .planner-head h1 { color: var(--green-700); font-size: 2rem; }
@@ -167,10 +146,11 @@ a { color: inherit; text-decoration: none; }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow-x: auto;
+  overflow-x: auto; 
   box-shadow: var(--shadow);
+  -webkit-overflow-scrolling: touch;
 }
-table { width: 100%; min-width: 620px; border-collapse: collapse; }
+table { width: 100%; border-collapse: collapse; min-width: 500px; } 
 thead th {
   background: var(--green-100);
   color: var(--green-700);
@@ -187,6 +167,7 @@ tbody tr:hover { background: var(--green-100); }
 .cell-num { white-space: nowrap; }
 .menu-check { width: 20px; height: 20px; accent-color: var(--green-500); cursor: pointer; }
 
+/* Panel Planner */
 .result-panel {
   position: sticky;
   top: 84px;
@@ -209,48 +190,41 @@ tbody tr:hover { background: var(--green-100); }
   padding: 8px 12px; border-radius: 8px; font-weight: 500;
   border: 1px solid var(--border);
 }
-.checklist li::before {
-  content: "\25CB"; font-size: 1.1rem; width: 18px; text-align: center;
-}
+.checklist li::before { content: "\25CB"; font-size: 1.1rem; width: 18px; text-align: center; }
 .checklist li.pending { color: var(--muted); }
 .checklist li.done { color: var(--green-700); background: var(--green-100); border-color: var(--green-500); }
 .checklist li.done::before { content: "\2713"; color: var(--green-500); font-weight: 800; }
 
-.badge {
-  display: none;
-  text-align: center;
-  background: var(--accent);
-  color: #3a2400;
-  font-weight: 800;
-  padding: 12px;
-  border-radius: 10px;
-  margin-bottom: 18px;
-  animation: pop .3s ease;
-}
-.badge.show { display: block; }
-@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
-.empty-state {
-  text-align: center; color: var(--muted);
-  border: 2px dashed var(--border); border-radius: 10px; padding: 28px 16px;
-}
-.image-stack { display: none; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.stack-item { text-align: center; }
-.stack-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
-.stack-item figcaption { font-size: .72rem; color: var(--muted); margin-top: 4px; }
-
 .footer { background: var(--green-700); color: #cfe3d6; padding: 32px 0; text-align: center; }
 
-/* Responsive */
+/* Responsive Adjustments */
 @media (max-width: 900px) {
-  .hero .container { grid-template-columns: 1fr; }
-  .cards, .stats { grid-template-columns: 1fr; }
   .planner-grid { grid-template-columns: 1fr; }
   .result-panel { position: static; }
 }
+
+@media (max-width: 768px) {
+  /* Scroll Horizontal untuk Card Favorit di HP */
+  .cards { 
+    display: flex; 
+    overflow-x: auto; 
+    scroll-snap-type: x mandatory; 
+    padding-bottom: 16px; 
+    -webkit-overflow-scrolling: touch; 
+  }
+  .card { 
+    min-width: 280px; 
+    flex-shrink: 0; 
+    scroll-snap-align: center; 
+  }
+  
+  .cards::-webkit-scrollbar { height: 6px; }
+  .cards::-webkit-scrollbar-track { background: var(--border); border-radius: 10px; }
+  .cards::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 10px; }
+}
+
 @media (max-width: 560px) {
   .nav-links { gap: 14px; font-size: .9rem; }
   .menu-thumb { width: 44px; height: 44px; }
   thead th, tbody td { padding: 8px 8px; font-size: .85rem; }
-  .image-stack { grid-template-columns: repeat(2, 1fr); }
 }
